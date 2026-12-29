@@ -1,0 +1,6 @@
+{
+  "name": "PR Smartbot AI",
+  "description": "Multilingual AI assistant for Sinhala, English & Tamil with streaming chat, AI image generation, slideshow video creator, and personal assistant tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

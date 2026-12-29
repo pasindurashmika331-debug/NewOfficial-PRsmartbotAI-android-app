@@ -1,0 +1,35 @@
+<resources>
+    <string name="app_name">PR Smartbot AI</string>
+    <string name="creator_credit">PR Smartbot AI Created By Pasindu Rashmika</string>
+    <string name="chat_disclaimer">PR Smartbot AI can make mistakes. Verify important information.</string>
+    <string name="hero_subtitle">How can I help you today?\nI can chat in Sinhala, English &amp; Tamil.\nTry asking me anything!</string>
+    <string name="sign_in">Sign in</string>
+    <string name="sign_out">Sign out</string>
+    <string name="new_chat">New Chat</string>
+    <string name="search_chats">Search chats…</string>
+    <string name="open_menu">Open navigation menu</string>
+    <string name="close_menu">Close menu</string>
+    <string name="more_options">More options</string>
+    <string name="attach_media">Attach image or file</string>
+    <string name="send_message">Send message</string>
+    <string name="stop_generation">Stop generation</string>
+    <string name="rename_chat">Rename Chat</string>
+    <string name="delete_chat">Delete Chat</string>
+    <string name="clear_all_chats">Clear All Chats</string>
+    <string name="export_chat">Export Chat</string>
+    <string name="image_history">Image History</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_conditions">Terms &amp; Conditions</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="light_mode">Light Theme</string>
+    <string name="dark_mode">Dark Theme</string>
+    <string name="copy_text">Copy</string>
+    <string name="copied_text">Copied</string>
+    <string name="save_image">Save</string>
+    <string name="share_media">Share</string>
+    <string name="favorite">Bookmark</string>
+    <string name="speak_aloud">Read aloud</string>
+    <string name="stop_speaking">Stop reading</string>
+    <string name="google_sign_in">Sign in with Google</string>
+    <string name="continue_without_login">Continue without signing in</string>
+</resources>

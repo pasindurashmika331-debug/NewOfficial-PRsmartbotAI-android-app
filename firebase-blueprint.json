@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Per-user preferences and profile memory synced for authenticated Google Sign-In users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the profile owner." },
+        "email": { "type": "string", "description": "User email address from Google Sign-In." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "photoUrl": { "type": "string", "description": "Optional avatar photo URL." },
+        "preferredLanguage": { "type": "string", "enum": ["en", "si", "ta"], "description": "Preferred UI language code." },
+        "rememberedName": { "type": "string", "description": "Name remembered by PR Smartbot AI." },
+        "themeDark": { "type": "boolean", "description": "Whether dark mode is enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "ImageHistoryItem": {
+      "title": "ImageHistoryItem",
+      "description": "Generated AI image prompt and compact thumbnail stored per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the creator." },
+        "prompt": { "type": "string", "description": "Prompt used to generate or transform the image." },
+        "thumbnailBase64": { "type": "string", "description": "Compact JPEG thumbnail encoded as Base64 (< 450KB)." },
+        "aspectRatio": { "type": "string", "enum": ["1:1", "16:9", "9:16", "4:3", "3:4"], "description": "Aspect ratio of the generated image." },
+        "imageToImage": { "type": "boolean", "description": "True if created via image-to-image transformation." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "prompt", "aspectRatio", "imageToImage", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact Us inquiry submitted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the sender." },
+        "name": { "type": "string", "description": "Sender full name." },
+        "email": { "type": "string", "description": "Sender contact email." },
+        "message": { "type": "string", "description": "Inquiry message body." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submission server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "name", "email", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and preferences document owned strictly by userId."
+    },
+    "/users/{userId}/image_history/{imageId}": {
+      "schema": { "$ref": "#/entities/ImageHistoryItem" },
+      "description": "Per-user AI generated image gallery history."
+    },
+    "/users/{userId}/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Per-user immutable contact form submissions."
+    }
+  }
+}
